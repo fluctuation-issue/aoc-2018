@@ -68,3 +68,10 @@ version = "0.1.0"
 dependencies = [
  "aoc-utils",
 ]
+
+[[package]]
+name = "day-10"
+version = "0.1.0"
+dependencies = [
+ "aoc-utils",
+]
