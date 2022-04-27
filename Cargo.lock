@@ -127,5 +127,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "day-18"
+version = "0.1.0"
+dependencies = [
+ "aoc-utils",
+]
+
+[[package]]
 name = "point"
 version = "0.1.0"
