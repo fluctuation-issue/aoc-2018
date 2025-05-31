@@ -200,7 +200,7 @@ pub struct Program {
 impl Program {
 	pub fn new(instructions: &[Instruction]) -> Self {
 		Self {
-			instructions: instructions.iter().copied().collect(),
+			instructions: instructions.to_vec(),
 		}
 	}
 }
@@ -253,7 +253,7 @@ impl Device {
 	}
 
 	fn set_instruction_pointer_relative(&mut self, offset: i32) {
-		self.registers[self.instruction_pointer as usize] += offset;
+		self.registers[self.instruction_pointer] += offset;
 	}
 
 	pub fn get_registers(&self) -> &[i32; REGISTERS_COUNT] {
