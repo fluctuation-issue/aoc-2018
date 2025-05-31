@@ -37,9 +37,9 @@ fn main() -> aoc_utils::Result {
 	for y in 0..height {
 		for x in 0..width {
 			let c: char = grid[x + y * width].into();
-			print!("{}", c);
+			eprint!("{}", c);
 		}
-		println!();
+		eprintln!();
 	}
 
 	let risk_level = grid.into_iter().fold(0, |acc, current| {
@@ -49,12 +49,15 @@ fn main() -> aoc_utils::Result {
 			RegionType::Narrow => 2,
 		}
 	});
-	println!("risk level is: \x1b[34m{}\x1b[0m", risk_level);
+	println!(
+		"risk level is: {}",
+		aoc_utils::output::highlight(risk_level)
+	);
 
 	let elapsed_seconds = find_quickest_path(cave.depth(), cave.target());
 	println!(
-		"minimum seconds to reach target: \x1b[34m{}\x1b[0m",
-		elapsed_seconds
+		"minimum seconds to reach target: {}",
+		aoc_utils::output::highlight(elapsed_seconds)
 	);
 
 	Ok(())
