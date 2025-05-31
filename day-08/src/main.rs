@@ -90,14 +90,14 @@ fn main() -> aoc_utils::Result {
 	let parent_node = Node::try_from(entries.as_slice())?;
 	let metadata_sum = parent_node.get_metadata_sum();
 	println!(
-		"the metadata sum of the root node is: \x1b[34m{}\x1b[0m",
-		metadata_sum
+		"the metadata sum of the root node is: {}",
+		aoc_utils::output::highlight(metadata_sum)
 	);
 
 	let value = parent_node.get_value();
 	println!(
-		"the metadata value of the root node is: \x1b[34m{}\x1b[0m",
-		value
+		"the metadata value of the root node is: {}",
+		aoc_utils::output::highlight(value)
 	);
 
 	Ok(())
