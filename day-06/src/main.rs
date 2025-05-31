@@ -5,7 +5,7 @@ fn convex_hull(points: &[(i32, i32)]) -> Vec<(i32, i32)> {
 		0 => vec![],
 		1 => vec![points[0]],
 		_ => {
-			let mut points = points.iter().copied().collect::<Vec<(i32, i32)>>();
+			let mut points = points.to_vec();
 			let (pivot_index, pivot) = points
 				.iter()
 				.enumerate()
@@ -34,8 +34,7 @@ fn convex_hull(points: &[(i32, i32)]) -> Vec<(i32, i32)> {
 						current_point,
 						stack[stack_length - 2],
 						stack[stack_length - 1],
-					)
-				{
+					) {
 					stack_length -= 1;
 					stack.pop();
 				}
@@ -138,7 +137,10 @@ fn main() -> aoc_utils::Result {
 		.map(|(_, area_points)| area_points.len())
 		.max()
 		.unwrap();
-	println!("the largest area has a size of \x1b[34m{}\x1b[0m", max_area);
+	println!(
+		"the largest area has a size of {}",
+		aoc_utils::output::highlight(max_area)
+	);
 
 	const MAX_DISTANCE_SUM: i32 = 10_000;
 	let mut in_safe_area = 0;
@@ -153,7 +155,10 @@ fn main() -> aoc_utils::Result {
 			}
 		}
 	}
-	println!("in safe area: \x1b[34m{}\x1b[0m", in_safe_area);
+	println!(
+		"in safe area: {}",
+		aoc_utils::output::highlight(in_safe_area)
+	);
 
 	Ok(())
 }
