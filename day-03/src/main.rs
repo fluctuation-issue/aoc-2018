@@ -114,8 +114,8 @@ fn main() -> aoc_utils::Result {
 	}
 	let overlapping_squares_count = claimed_squares.values().filter(|count| *count > &1).count();
 	println!(
-		"overlapping squares count: \x1b[34m{}\x1b[0m",
-		overlapping_squares_count
+		"overlapping squares count: {}",
+		aoc_utils::output::highlight(overlapping_squares_count)
 	);
 
 	let non_overlapping_rectangle_id = claim_rectangles
@@ -135,8 +135,8 @@ fn main() -> aoc_utils::Result {
 		.expect("did not find non overlapping rectangle")
 		.id;
 	println!(
-		"non overlapping rectangle id: \x1b[34m{}\x1b[0m",
-		non_overlapping_rectangle_id
+		"non overlapping rectangle id: {}",
+		aoc_utils::output::highlight(non_overlapping_rectangle_id)
 	);
 
 	Ok(())
