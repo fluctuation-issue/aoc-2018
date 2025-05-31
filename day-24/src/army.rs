@@ -56,7 +56,7 @@ impl std::str::FromStr for Army {
 
 #[derive(Eq, PartialEq, Debug, Clone)]
 pub struct ArmyGroup {
-	pub units: Vec<Unit>,
+	pub units: Units,
 	pub attack: Attack,
 	pub initiative: i32,
 	pub immunities: Vec<String>,
@@ -65,11 +65,11 @@ pub struct ArmyGroup {
 
 impl ArmyGroup {
 	pub fn effective_power(&self) -> i32 {
-		self.units.len() as i32 * self.attack.damage
+		self.units.count as i32 * self.attack.damage
 	}
 
 	pub fn is_alive(&self) -> bool {
-		!self.units.is_empty()
+		self.units.count > 0
 	}
 }
 
@@ -128,7 +128,7 @@ impl std::error::Error for WordError {}
 impl std::str::FromStr for ArmyGroup {
 	type Err = ParseArmyGroupError;
 	fn from_str(string: &str) -> Result<Self, Self::Err> {
-		let mut words = string.trim().split_whitespace().peekable();
+		let mut words = string.split_whitespace().peekable();
 		let number_of_units = words
 			.next()
 			.ok_or(Self::Err::NumberOfUnitsMissing)?
@@ -228,12 +228,10 @@ impl std::str::FromStr for ArmyGroup {
 			.map_err(Self::Err::ParseInt)?;
 
 		Ok(Self {
-			units: vec![
-				Unit {
-					health_points: units_health_points
-				};
-				number_of_units
-			],
+			units: Units {
+				count: number_of_units,
+				health_points: units_health_points,
+			},
 			attack,
 			initiative,
 			weaknesses,
@@ -262,7 +260,8 @@ fn expect_word<S: AsRef<str>, I: std::iter::Iterator<Item = S>>(
 }
 
 #[derive(Eq, PartialEq, Debug, Copy, Clone)]
-pub struct Unit {
+pub struct Units {
+	pub count: usize,
 	pub health_points: i32,
 }
 
@@ -300,7 +299,7 @@ impl std::error::Error for ParseAttackError {}
 impl std::str::FromStr for Attack {
 	type Err = ParseAttackError;
 	fn from_str(string: &str) -> Result<Self, Self::Err> {
-		let mut words = string.trim().split_whitespace();
+		let mut words = string.split_whitespace();
 		let damage_string = words.next().ok_or(Self::Err::DamageMissing)?;
 		let damage = damage_string.parse::<i32>().map_err(Self::Err::ParseInt)?;
 		let kind = String::from(words.next().ok_or(Self::Err::KindMissing)?);
@@ -315,7 +314,7 @@ impl std::str::FromStr for Attack {
 #[cfg(test)]
 mod tests {
 	use super::{
-		Army, ArmyGroup, Attack, ParseArmyError, ParseArmyGroupError, ParseAttackError, Unit,
+		Army, ArmyGroup, Attack, ParseArmyError, ParseArmyGroupError, ParseAttackError, Units,
 		WordError,
 	};
 	use std::str::FromStr;
@@ -455,7 +454,7 @@ mod tests {
 		assert_eq!(
 			ArmyGroup::from_str("3 units each with 99 hit points with an attack that does 3 fire damage at initiative 12"),
 			Ok(ArmyGroup {
-				units: vec![ Unit { health_points: 99 }; 3 ],
+				units: Units { count: 3, health_points: 99 },
 				attack: Attack { damage: 3, kind: String::from("fire") },
 				initiative: 12,
 				weaknesses: vec![],
@@ -466,7 +465,7 @@ mod tests {
 		assert_eq!(
 			ArmyGroup::from_str("3 units each with 99 hit points (weak to cold) with an attack that does 3 fire damage at initiative 12"),
 			Ok(ArmyGroup {
-				units: vec![ Unit { health_points: 99 }; 3 ],
+				units: Units { count: 3, health_points: 99 },
 				attack: Attack { damage: 3, kind: String::from("fire") },
 				initiative: 12,
 				weaknesses: vec![String::from("cold")],
@@ -477,7 +476,7 @@ mod tests {
 		assert_eq!(
 			ArmyGroup::from_str("3 units each with 99 hit points (weak to cold, water) with an attack that does 3 fire damage at initiative 12"),
 			Ok(ArmyGroup {
-				units: vec![ Unit { health_points: 99 }; 3 ],
+				units: Units { count: 3, health_points: 99 },
 				attack: Attack { damage: 3, kind: String::from("fire") },
 				initiative: 12,
 				weaknesses: vec![String::from("cold"), String::from("water")],
@@ -488,7 +487,7 @@ mod tests {
 		assert_eq!(
 			ArmyGroup::from_str("3 units each with 99 hit points (immune to heat, fire, air) with an attack that does 3 fire damage at initiative 12"),
 			Ok(ArmyGroup {
-				units: vec![ Unit { health_points: 99 }; 3 ],
+				units: Units { count: 3, health_points: 99 },
 				attack: Attack { damage: 3, kind: String::from("fire") },
 				initiative: 12,
 				weaknesses: vec![],
@@ -499,7 +498,7 @@ mod tests {
 		assert_eq!(
 			ArmyGroup::from_str("3 units each with 99 hit points (immune to heat, fire, air; weak to cold) with an attack that does 3 fire damage at initiative 12"),
 			Ok(ArmyGroup {
-				units: vec![ Unit { health_points: 99 }; 3 ],
+				units: Units { count: 3, health_points: 99 },
 				attack: Attack { damage: 3, kind: String::from("fire") },
 				initiative: 12,
 				weaknesses: vec![String::from("cold")],
@@ -537,7 +536,7 @@ mod tests {
 					name: String::from("test"),
 					groups: vec![
 							ArmyGroup {
-							units: vec![ Unit { health_points: 99 }; 3 ],
+							units: Units { count: 3, health_points: 99 } ,
 							attack: Attack { damage: 3, kind: String::from("fire") },
 							initiative: 12,
 							weaknesses: vec![String::from("cold")],

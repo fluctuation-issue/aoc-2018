@@ -32,7 +32,7 @@ fn get_target_selections(armies: &[Army]) -> Vec<TargetSelection> {
 	let mut remaining_groups = armies
 		.iter()
 		.enumerate()
-		.map(|(army_index, army)| {
+		.flat_map(|(army_index, army)| {
 			army.groups
 				.iter()
 				.enumerate()
@@ -42,7 +42,6 @@ fn get_target_selections(armies: &[Army]) -> Vec<TargetSelection> {
 				})
 				.collect::<Vec<_>>()
 		})
-		.flatten()
 		.collect::<HashSet<GroupSelection>>();
 	let mut groups_choosing_target = remaining_groups
 		.iter()
@@ -105,7 +104,7 @@ fn get_target_selections(armies: &[Army]) -> Vec<TargetSelection> {
 
 fn attack(armies: &mut [Army], target_selections: &[TargetSelection]) {
 	// get attackers in correct order
-	let mut target_selections: Vec<_> = target_selections.iter().copied().collect();
+	let mut target_selections = target_selections.to_vec();
 	target_selections.sort_by_key(|selection| {
 		&armies[selection.attacker.army_index].groups[selection.attacker.group_index].initiative
 	});
@@ -121,13 +120,8 @@ fn attack(armies: &mut [Army], target_selections: &[TargetSelection]) {
 			continue;
 		}
 		let damage_dealt = get_damage(attacker, defender);
-		let number_of_units_to_remove = (damage_dealt / defender.units[0].health_points) as usize;
-		for _ in 0..std::cmp::min(number_of_units_to_remove, defender.units.len()) {
-			armies[target_selection.defender.army_index].groups
-				[target_selection.defender.group_index]
-				.units
-				.pop();
-		}
+		let number_of_units_to_remove = (damage_dealt / defender.units.health_points) as usize;
+        armies[target_selection.defender.army_index].groups[target_selection.defender.group_index].units.count = defender.units.count.saturating_sub(number_of_units_to_remove);
 	}
 	// remove dead groups
 	for army in armies {

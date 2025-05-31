@@ -24,7 +24,7 @@ fn part_1(armies: &[Army]) -> usize {
 	winning_army
 		.groups
 		.iter()
-		.map(|group| group.units.len())
+		.map(|group| group.units.count)
 		.sum::<usize>()
 }
 
@@ -35,7 +35,7 @@ fn part_2(armies: &[Army]) -> (i32, usize) {
 		immune_system
 			.groups
 			.iter()
-			.map(|group| group.units.len())
+			.map(|group| group.units.count)
 			.sum::<usize>(),
 	)
 }
@@ -45,14 +45,15 @@ fn main() -> aoc_utils::Result {
 	let armies = parse_armies(lines)?;
 	let winning_army_units_count = part_1(&armies);
 	println!(
-		"the winning army has \x1b[34m{}\x1b[0m units remaining",
-		winning_army_units_count
+		"the winning army has {} units remaining",
+		aoc_utils::output::highlight(winning_army_units_count)
 	);
 
 	let (reindeer_boost, units_left) = part_2(&armies);
 	println!(
-		"the reindeer must be boosted with at least {} damage, ending with \x1b[34m{}\x1b[0m units",
-		reindeer_boost, units_left
+		"the reindeer must be boosted with at least {} damage, ending with {} units",
+		reindeer_boost,
+		aoc_utils::output::highlight(units_left)
 	);
 
 	Ok(())
