@@ -91,14 +91,14 @@ fn main() -> aoc_utils::Result {
 		.parse::<usize>()?;
 	let next_recipe_scores = part_1(recipes_needed_to_improve);
 	println!(
-		"scores after elves improved their recipes: \x1b[34m{}\x1b[0m",
-		next_recipe_scores
+		"scores after elves improved their recipes: {}",
+		aoc_utils::output::highlight(next_recipe_scores)
 	);
 
 	let found_after = part_2(&format!("{}", recipes_needed_to_improve));
 	println!(
-		"wanted recipe scores are found after \x1b[34m{}\x1b[0m recipes",
-		found_after
+		"wanted recipe scores are found after {}",
+		aoc_utils::output::highlight(found_after)
 	);
 
 	Ok(())
