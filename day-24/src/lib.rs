@@ -33,18 +33,15 @@ fn get_target_selections(armies: &[Army]) -> Vec<TargetSelection> {
 		.iter()
 		.enumerate()
 		.flat_map(|(army_index, army)| {
-			army.groups
-				.iter()
-				.enumerate()
-				.map(|(group_index, _)| GroupSelection {
-					army_index,
-					group_index,
-				})
-				.collect::<Vec<_>>()
+			(0..army.groups.len()).map(move |group_index| GroupSelection {
+				army_index,
+				group_index,
+			})
 		})
 		.collect::<HashSet<GroupSelection>>();
 	let mut groups_choosing_target = remaining_groups
 		.iter()
+		.filter(|selection| armies[selection.army_index].groups[selection.group_index].is_alive())
 		.copied()
 		.collect::<Vec<GroupSelection>>();
 	groups_choosing_target.sort_by(|lhs, rhs| {
@@ -68,6 +65,9 @@ fn get_target_selections(armies: &[Army]) -> Vec<TargetSelection> {
 				|mut acc: HashMap<i32, Vec<(GroupSelection, &ArmyGroup)>>, current| {
 					let group = &armies[current.army_index].groups[current.group_index];
 					let damage = get_damage(group_choosing_target, group);
+                    if damage < 1 || !group.is_alive() {
+                        return acc;
+                    }
 					match acc.get_mut(&damage) {
 						Some(selections) => selections.push((*current, group)),
 						None => {
@@ -81,6 +81,9 @@ fn get_target_selections(armies: &[Army]) -> Vec<TargetSelection> {
 			Some(damage) => damage,
 			None => continue,
 		};
+        if *maximum_damage < 1 {
+            continue;
+        }
 		if let Some(target) = targetable_groups
 			.get(maximum_damage)
 			.unwrap()
@@ -90,8 +93,7 @@ fn get_target_selections(armies: &[Army]) -> Vec<TargetSelection> {
 					.effective_power()
 					.cmp(&lhs.1.effective_power())
 					.then_with(|| rhs.1.initiative.cmp(&lhs.1.initiative))
-			})
-		{
+			}) {
 			remaining_groups.remove(&target.0);
 			result.push(TargetSelection {
 				attacker: group_choosing_target_selection,
@@ -116,16 +118,18 @@ fn attack(armies: &mut [Army], target_selections: &[TargetSelection]) {
 		let defender = &armies[target_selection.defender.army_index].groups
 			[target_selection.defender.group_index];
 
-		if !attacker.is_alive() || !defender.is_alive() {
+		if !attacker.is_alive() {
 			continue;
 		}
 		let damage_dealt = get_damage(attacker, defender);
 		let number_of_units_to_remove = (damage_dealt / defender.units.health_points) as usize;
-        armies[target_selection.defender.army_index].groups[target_selection.defender.group_index].units.count = defender.units.count.saturating_sub(number_of_units_to_remove);
-	}
-	// remove dead groups
-	for army in armies {
-		army.groups.retain(|group| group.is_alive());
+		armies[target_selection.defender.army_index].groups
+			[target_selection.defender.group_index]
+			.units
+			.count = defender
+			.units
+			.count
+			.saturating_sub(number_of_units_to_remove);
 	}
 }
 
@@ -140,6 +144,7 @@ pub fn combat(armies: &[Army]) -> Option<Army> {
 		let previous = armies.clone();
 		fight(&mut armies);
 		armies.retain(|army| !army.is_defeated());
+
 		if armies == previous {
 			return None;
 		}

@@ -5,8 +5,12 @@ pub struct Army {
 }
 
 impl Army {
+    pub fn groups(&self) -> &[ArmyGroup] {
+        &self.groups
+    }
+
 	pub fn is_defeated(&self) -> bool {
-		self.groups.is_empty()
+		!self.groups.iter().any(|group| group.is_alive())
 	}
 }
 
@@ -64,6 +68,10 @@ pub struct ArmyGroup {
 }
 
 impl ArmyGroup {
+    pub fn units_count(&self) -> usize {
+        self.units.count
+    }
+
 	pub fn effective_power(&self) -> i32 {
 		self.units.count as i32 * self.attack.damage
 	}

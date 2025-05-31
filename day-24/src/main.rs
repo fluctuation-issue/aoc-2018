@@ -21,6 +21,15 @@ fn parse_armies(lines: aoc_utils::input::Lines) -> aoc_utils::Result<Vec<Army>> 
 
 fn part_1(armies: &[Army]) -> usize {
 	let winning_army = combat(armies).expect("this is a tie");
+	eprintln!("Winner: {:?}", winning_army);
+	eprintln!(
+		"groups counts: {:?}",
+		winning_army
+			.groups()
+			.iter()
+			.map(|group| group.units_count())
+			.collect::<Vec<_>>()
+	);
 	winning_army
 		.groups
 		.iter()
@@ -43,6 +52,7 @@ fn part_2(armies: &[Army]) -> (i32, usize) {
 fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
 	let armies = parse_armies(lines)?;
+    eprintln!("{:#?}", armies);
 	let winning_army_units_count = part_1(&armies);
 	println!(
 		"the winning army has {} units remaining",
