@@ -41,11 +41,11 @@ impl BranchedPath {
 	pub fn get_paths(&self) -> Vec<Vec<Direction>> {
 		match self.association {
 			BranchedPathAssociation::Or => {
-				self.segments.iter().map(|segment| match segment {
+				self.segments.iter().flat_map(|segment| match segment {
 					BranchedPathSegment::Empty => vec![],
 					BranchedPathSegment::Subpath(subpath) => subpath.get_paths(),
 					BranchedPathSegment::Steps(steps) => vec![steps.clone()]
-				}).flatten().collect()
+				}).collect()
 			}
 			BranchedPathAssociation::And => {
 				let mut result = vec![vec![]];
@@ -297,7 +297,7 @@ pub fn find_rooms_shortest_distance(base: &Base) -> Vec<RoomLocation> {
 			if !matches!(case, BaseCase::Room) {
 				continue;
 			}
-			println!("w: {} h {} {}, {}", base.width, base.height, x, y);
+			eprintln!("w: {} h {} {}, {}", base.width, base.height, x, y);
 			let current_path = room_shortest_path(base, (base.start.0 as i32, base.start.1 as i32), (x as i32, y as i32));
 			result.push(RoomLocation { x: x as i32, y: y as i32, distance: current_path.len() as i32 });
 		}

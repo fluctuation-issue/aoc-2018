@@ -15,8 +15,9 @@ fn main() -> aoc_utils::Result {
 	let distances = find_rooms_shortest_distance(&base);
 	let furthest_room = find_furthest_room(&distances);
 	println!(
-		"furthest room at ({}, {}) has distance of \x1b[34m{}\x1b[0m",
-		furthest_room.x, furthest_room.y, furthest_room.distance
+		"furthest room at {} has distance of {}",
+		aoc_utils::output::highlight_soft(format!("({}, {})", furthest_room.x, furthest_room.y,)),
+		aoc_utils::output::highlight(furthest_room.distance)
 	);
 
 	let accessible_with_thousand_doors = distances
@@ -24,8 +25,8 @@ fn main() -> aoc_utils::Result {
 		.filter(|distance| distance.distance >= 1000)
 		.count();
 	println!(
-		"rooms accessible with thousand doors at least: \x1b[34m{}\x1b[0m",
-		accessible_with_thousand_doors
+		"rooms accessible with thousand doors at least: {}",
+		aoc_utils::output::highlight(accessible_with_thousand_doors)
 	);
 
 	Ok(())
