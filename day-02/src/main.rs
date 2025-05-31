@@ -55,10 +55,13 @@ fn get_common_letters<S: AsRef<str>, L: std::iter::Iterator<Item = S>>(lines: L)
 fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines_to_vec()?;
 	let checksum = get_checksum(lines.iter());
-	println!("checksum is: \x1b[34m{}\x1b[0m", checksum);
+	println!("checksum is: {}", aoc_utils::output::highlight(checksum));
 
 	let common_letters = get_common_letters(lines.iter());
-	println!("common letter: \x1b[34m{}\x1b[0m", common_letters);
+	println!(
+		"common letter: {}",
+		aoc_utils::output::highlight(common_letters)
+	);
 
 	Ok(())
 }
