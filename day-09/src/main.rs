@@ -4,9 +4,9 @@ fn play_marble_game(players: usize, last_marble_value: u32) -> u32 {
 	marbles.push(0);
 	let mut current_marble_index = 0;
 	let mut current_player = 0;
-	println!();
+	eprintln!();
 	for marble in 1..=last_marble_value {
-		println!("\x1b[1A\x1b[1Kmarble {} / {}", marble, last_marble_value);
+		eprintln!("\x1b[1A\x1b[1Kmarble {} / {}", marble, last_marble_value);
 		if marble % 23 > 0 {
 			let new_marble_index = (current_marble_index + 1) % marbles.len() + 1;
 			marbles.insert(new_marble_index, marble);
@@ -31,9 +31,9 @@ fn play_marble_game_v2(players: usize, last_marble_value: u32) -> u32 {
 	let mut marbles = CircularLinkedList::new();
 	marbles.push(0);
 	let mut current_player = 0;
-	println!();
+	eprintln!();
 	for marble in 1..=last_marble_value {
-		println!("\x1b[1A\x1b[1Kmarble {} / {}", marble, last_marble_value);
+		eprintln!("\x1b[1A\x1b[1Kmarble {} / {}", marble, last_marble_value);
 		if marble % 23 > 0 {
 			marbles.move_right();
 			marbles.push(marble);
@@ -81,10 +81,13 @@ fn main() -> aoc_utils::Result {
 		.ok_or("could not get first line")??;
 	let (players, last_marble_value) = parse_game_settings(&line)?;
 	let high_score = play_marble_game(players, last_marble_value);
-	println!("the winner of the marble game invloving {} players until marble with value {} has reached score \x1b[34m{}\x1b[0m", players, last_marble_value, high_score);
+	println!("the winner of the marble game involving {} players until marble with value {} has reached score {}", players, last_marble_value, aoc_utils::output::highlight(high_score));
 
 	let high_score = play_marble_game_v2(players, last_marble_value * 100);
-	println!("the new high score is \x1b[34m{}\x1b[0m", high_score);
+	println!(
+		"the new high score is {}",
+		aoc_utils::output::highlight(high_score)
+	);
 
 	Ok(())
 }
