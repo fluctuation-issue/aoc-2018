@@ -137,8 +137,9 @@ fn main() -> aoc_utils::Result {
 	}
 	let plant_pots_sum = plants.0.iter().sum::<i32>();
 	println!(
-		"after {} generations plant sum is: \x1b[34m{}\x1b[0m",
-		GENERATIONS_PART_1, plant_pots_sum
+		"after {} generations plant sum is: {}",
+		GENERATIONS_PART_1,
+		aoc_utils::output::highlight(plant_pots_sum)
 	);
 
 	let mut converging_generation = 0;
@@ -181,16 +182,16 @@ fn main() -> aoc_utils::Result {
 			.sum::<i32>(),
 	);
 
-	let final_min =
-		(GENERATIONS_PART_2 - converging_generation) as i64 + previous_state.0 as i64;
+	let final_min = (GENERATIONS_PART_2 - converging_generation) as i64 + previous_state.0 as i64;
 	let final_sum = previous_state
 		.1
 		.iter()
 		.map(|n| *n as i64 + final_min)
 		.sum::<i64>();
 	println!(
-		"after {} generations plant sum is: \x1b[34m{}\x1b[0m",
-		GENERATIONS_PART_2, final_sum,
+		"after {} generations plant sum is: {}",
+		GENERATIONS_PART_2,
+		aoc_utils::output::highlight(final_sum),
 	);
 
 	Ok(())
