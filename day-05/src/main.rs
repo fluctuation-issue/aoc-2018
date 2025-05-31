@@ -55,14 +55,14 @@ fn main() -> aoc_utils::Result {
 	let fully_reacted_polymer = fully_react_polymer(&polymer);
 	let units_count_in_fully_reacted_polymer = fully_reacted_polymer.len();
 	println!(
-		"units count in fully reacted polymer: \x1b[34m{}\x1b[0m",
-		units_count_in_fully_reacted_polymer
+		"units count in fully reacted polymer: {}",
+		aoc_utils::output::highlight(units_count_in_fully_reacted_polymer)
 	);
 
 	let shortest_polymer_length = get_shortest_polymer_length(&fully_reacted_polymer);
 	println!(
-		"length of the shortest polymer: \x1b[34m{}\x1b[0m",
-		shortest_polymer_length
+		"length of the shortest polymer: {}",
+		aoc_utils::output::highlight(shortest_polymer_length)
 	);
 
 	Ok(())
