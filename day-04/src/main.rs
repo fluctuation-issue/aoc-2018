@@ -207,7 +207,7 @@ impl std::str::FromStr for GuardObservation {
 			.ok_or(Self::Err::DateInvalidPrefix)?;
 		let date = Date::from_str(date_string).map_err(Self::Err::ParseDate)?;
 
-		let kind = GuardObservationKind::from_str(&string[date_end_index + 1..].trim())
+		let kind = GuardObservationKind::from_str(string[date_end_index + 1..].trim())
 			.map_err(Self::Err::ParseKind)?;
 
 		Ok(Self { date, kind })
@@ -268,10 +268,9 @@ fn main() -> aoc_utils::Result {
 			GuardObservationKind::WakesUp => match asleep.get_mut(&current_guard_id.unwrap()) {
 				Some(ranges) => (*ranges).push(start_asleep_minute..observation.date.minute),
 				None => {
-					asleep.insert(
-						current_guard_id.unwrap(),
-						vec![start_asleep_minute..observation.date.minute],
-					);
+					let new_range = start_asleep_minute..observation.date.minute;
+					let ranges_to_insert = vec![new_range];
+					asleep.insert(current_guard_id.unwrap(), ranges_to_insert);
 				}
 			},
 		}
@@ -279,37 +278,37 @@ fn main() -> aoc_utils::Result {
 
 	let guard_that_sleeps_the_most = asleep
 		.iter()
-		.max_by_key(|(_, asleep_ranges)| get_time_asleep(&asleep_ranges))
+		.max_by_key(|(_, asleep_ranges)| get_time_asleep(asleep_ranges))
 		.expect("could not find ideal guard");
-	let asleep_time = get_time_asleep(&guard_that_sleeps_the_most.1);
-	let best_minute = find_best_minute(&guard_that_sleeps_the_most.1);
-	println!(
+	let asleep_time = get_time_asleep(guard_that_sleeps_the_most.1);
+	let best_minute = find_best_minute(guard_that_sleeps_the_most.1);
+	eprintln!(
 		"guard that sleeps the most: #{}",
 		guard_that_sleeps_the_most.0
 	);
-	println!("asleep time: {}", asleep_time);
-	println!("best minute: {}", best_minute);
+	eprintln!("asleep time: {}", asleep_time);
+	eprintln!("best minute: {}", best_minute);
 	println!(
-		"analysed value: \x1b[34m{}\x1b[0m",
-		guard_that_sleeps_the_most.0 * best_minute as u32
+		"analysed value: {}",
+		aoc_utils::output::highlight(guard_that_sleeps_the_most.0 * best_minute as u32)
 	);
 
-	println!();
+	eprintln!();
 	let guard_that_sleeps_the_most_frequently = asleep
 		.iter()
-		.max_by_key(|(_, asleep_ranges)| get_most_sleeping_frequency(&asleep_ranges))
+		.max_by_key(|(_, asleep_ranges)| get_most_sleeping_frequency(asleep_ranges))
 		.expect("could not find ideal guard");
-	let asleep_time = get_time_asleep(&guard_that_sleeps_the_most_frequently.1);
-	let best_minute = find_best_minute(&guard_that_sleeps_the_most_frequently.1);
-	println!(
+	let asleep_time = get_time_asleep(guard_that_sleeps_the_most_frequently.1);
+	let best_minute = find_best_minute(guard_that_sleeps_the_most_frequently.1);
+	eprintln!(
 		"guard that sleeps the most: #{}",
 		guard_that_sleeps_the_most_frequently.0
 	);
-	println!("asleep time: {}", asleep_time);
-	println!("best minute: {}", best_minute);
+	eprintln!("asleep time: {}", asleep_time);
+	eprintln!("best minute: {}", best_minute);
 	println!(
-		"analysed value: \x1b[34m{}\x1b[0m",
-		guard_that_sleeps_the_most_frequently.0 * best_minute as u32
+		"analysed value: {}",
+		aoc_utils::output::highlight(guard_that_sleeps_the_most_frequently.0 * best_minute as u32)
 	);
 
 	Ok(())

@@ -1,4 +1,5 @@
 [workspace]
+resolver = "2"
 members = [
     "day-01",
     "day-02",
@@ -26,3 +27,7 @@ members = [
 	"day-24",
 	"day-25",
 ]
+
+[workspace.dependencies]
+aoc-utils = { version = "0", path = "../aoc-helpers/lib/aoc-utils" }
+
