@@ -25,14 +25,14 @@ fn main() -> aoc_utils::Result {
 
 	let first_collision = part_1(&lines)?;
 	println!(
-		"first collisions occurrs at position: \x1b[34m{},{}\x1b[0m",
-		first_collision.x, first_collision.y
+		"first collisions occurrs at position: {}",
+		aoc_utils::output::highlight(format!("{},{}", first_collision.x, first_collision.y))
 	);
 
 	let last_cart_position = part_2(&lines)?;
 	println!(
-		"last cart position: \x1b[34m{},{}\x1b[0m",
-		last_cart_position.0, last_cart_position.1
+		"last cart position: {}",
+		aoc_utils::output::highlight(format!("{},{}", last_cart_position.0, last_cart_position.1))
 	);
 
 	Ok(())
