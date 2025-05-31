@@ -37,11 +37,11 @@ fn part_2(forest: Forest) -> WoodedResource {
 	const LIMIT: usize = 1_000_000_000;
 	let mut seen_states = Vec::<Forest>::new();
 	let mut incubator = forest.incubator();
-	println!();
+	eprintln!();
 	for minute in 1..LIMIT {
 		if minute % 1000 == 0 {
 			let percent = (minute as f32 / LIMIT as f32 * 100.0).floor() as u8;
-			println!("\x1b[1A\x1b[1K{}% {} / {}", percent, minute, LIMIT);
+			eprintln!("\x1b[1A\x1b[1K{}% {} / {}", percent, minute, LIMIT);
 		}
 		let forest = incubator.next().unwrap();
 		if let Some(index) = seen_states.iter().position(|seen| seen == &forest) {
@@ -60,10 +60,10 @@ fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines_to_vec()?;
 	let forest = parse_forest(lines.into_iter())?;
 	let wooded_resource = part_1(forest.clone());
-	println!("After 10 minutes, there are {} wooded acres and {} lumberyard acres.\nThe total resource value is \x1b[34m{}\x1b[0m", wooded_resource.trees_count, wooded_resource.lumberyards_count, wooded_resource.get_total_resource_value());
+	println!("After 10 minutes, there are {} wooded acres and {} lumberyard acres.\nThe total resource value is {}", wooded_resource.trees_count, wooded_resource.lumberyards_count, aoc_utils::output::highlight(wooded_resource.get_total_resource_value()));
 
 	let wooded_resource = part_2(forest);
-	println!("After 1 billion minutes, there are {} wooded acres and {} lumberyard acres.\nThe total resource value is \x1b[34m{}\x1b[0m", wooded_resource.trees_count, wooded_resource.lumberyards_count, wooded_resource.get_total_resource_value());
+	println!("After 1 billion minutes, there are {} wooded acres and {} lumberyard acres.\nThe total resource value is {}", wooded_resource.trees_count, wooded_resource.lumberyards_count, aoc_utils::output::highlight(wooded_resource.get_total_resource_value()));
 	Ok(())
 }
 

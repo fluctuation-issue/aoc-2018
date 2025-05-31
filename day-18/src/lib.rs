@@ -72,9 +72,9 @@ fn get_neighbours_coordinates(
 	x: usize,
 	y: usize,
 ) -> Vec<(usize, usize)> {
-	let min_x = if x < 1 { 0 } else { x - 1 };
+	let min_x = x.saturating_sub(1);
 	let max_x = if x + 2 > width { width - 1 } else { x + 1 };
-	let min_y = if y < 1 { 0 } else { y - 1 };
+	let min_y = y.saturating_sub(1);
 	let max_y = if y + 2 > height { height - 1 } else { y + 1 };
 	let mut result = Vec::new();
 	for current_y in min_y..=max_y {
