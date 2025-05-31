@@ -320,7 +320,7 @@ fn get_hashsets_by_intersecting_entries(
 
 fn work_out_optcodes_removing_discovered(
 	optcodes: &mut HashMap<i32, InstructionOperation>,
-	hashsets: &mut Vec<HashSet<InstructionOperation>>,
+	hashsets: &mut [HashSet<InstructionOperation>],
 ) {
 	let mut previous_optcodes = HashMap::new();
 	let mut did_remove_optcode = true;
@@ -355,13 +355,13 @@ fn work_out_optcodes(
 
 	let mut undiscovered = HashMap::new();
 	for i in 0..16 {
-		if optcodes.get(&i).is_none() {
+		if !optcodes.contains_key(&i) {
 			undiscovered.insert(i, hashsets[i as usize].clone());
 		}
 	}
 
 	for (code, set) in undiscovered {
-		println!("UNDISCOVERED {}: {:?}", code, set);
+		eprintln!("UNDISCOVERED {}: {:?}", code, set);
 	}
 
 	optcodes
@@ -390,8 +390,8 @@ fn main() -> aoc_utils::Result {
 		.filter(|entry| entry.behave_like_operations().len() > 2)
 		.count();
 	println!(
-		"number of entries behaving like three or more: \x1b[34m{}\x1b[0m",
-		number_of_entries_behaving_like_three_or_more
+		"number of entries behaving like three or more: {}",
+		aoc_utils::output::highlight(number_of_entries_behaving_like_three_or_more)
 	);
 
 	let optcodes = work_out_optcodes(&cpu_monitor_entries);
@@ -401,8 +401,8 @@ fn main() -> aoc_utils::Result {
 		instruction.apply(&mut registers);
 	}
 	println!(
-		"after executing instructions register 0 contains: \x1b[34m{}\x1b[0m",
-		registers[0]
+		"after executing instructions register 0 contains: {}",
+		aoc_utils::output::highlight(registers[0])
 	);
 
 	Ok(())
