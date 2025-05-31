@@ -259,9 +259,9 @@ fn find_min_point_intersecting_max_robots(robots: &[Nanorobot]) -> Option<Positi
 		},
 		robots_intersecting: robots.len(),
 	});
-	println!();
+	eprintln!();
 	while let Some(state) = heap.pop() {
-		println!(
+		eprintln!(
 			"\x1b[1A\x1b[1Kremaining: {} / robots: {}, current corner: {} / w: {} / h: {} / d: {}",
 			heap.len(),
 			state.robots_intersecting,
@@ -295,20 +295,20 @@ fn main() -> aoc_utils::Result {
 		.collect::<aoc_utils::Result<Vec<Nanorobot>>>()?;
 	let robots_in_range = find_robots_in_range_of_strongest_one(&robots)?;
 	println!(
-		"number of robots in range: \x1b[34m{}\x1b[0m",
-		robots_in_range
+		"number of robots in range: {}",
+		aoc_utils::output::highlight(robots_in_range)
 	);
 
 	let minimum_position_with_most_robots =
 		find_min_point_intersecting_max_robots(&robots).ok_or("could not find minimum position")?;
-	println!();
-	println!(
+	eprintln!();
+	eprintln!(
 		"minimum position within range of most robots: {}",
-		minimum_position_with_most_robots
+		aoc_utils::output::highlight_soft(minimum_position_with_most_robots)
 	);
 	println!(
-		"distance to origin: \x1b[34m{}\x1b[0m",
-		minimum_position_with_most_robots.manhattan_distance_to_origin()
+		"distance to origin: {}",
+		aoc_utils::output::highlight(minimum_position_with_most_robots.manhattan_distance_to_origin())
 	);
 
 	Ok(())
