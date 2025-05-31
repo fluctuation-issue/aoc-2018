@@ -160,7 +160,7 @@ fn part_1(points: &[Point]) {
 	let mut increase_counter = 0;
 	let mut step = 0;
 
-	println!();
+	eprintln!();
 	while increase_counter < 10 && step < 500_000 {
 		step += 1;
 
@@ -172,7 +172,7 @@ fn part_1(points: &[Point]) {
 		}
 		previous_width = size.0;
 
-		println!("\x1b[1K[\x1b[1Astep: {} / w: {} / h: {}", step, size.0, size.1);
+		eprintln!("\x1b[1K[\x1b[1Astep: {} / w: {} / h: {}", step, size.0, size.1);
 		tick_points(&mut points);
 		if size.0 > 2048 || size.1 > 256 {
 			continue;
