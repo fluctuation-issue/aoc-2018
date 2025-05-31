@@ -61,24 +61,24 @@ fn main() -> aoc_utils::Result {
 	let (part_1_winner_name, part_1_outcome) = part_1(&game);
 	let (part_2_attack_power, part_2_outcome) = part_2(&game);
 
-	println!();
-	println!("=================================================================");
-	println!("PART 1");
-	println!(
+	eprintln!();
+	eprintln!("=================================================================");
+	eprintln!("PART 1");
+	eprintln!(
 		"Game ended after {} full rounds\n{} win with total {} health points left",
 		part_1_outcome.full_rounds, part_1_winner_name, part_1_outcome.remaining_health_points
 	);
-	println!("{}", part_1_outcome);
+	println!("Combat outcome: {}", aoc_utils::output::highlight(part_1_outcome));
 
-	println!();
-	println!("=================================================================");
-	println!("PART 2");
-	println!(
+	eprintln!();
+	eprintln!("=================================================================");
+	eprintln!("PART 2");
+	eprintln!(
 		"Elves needed an attack power of {} to win without a single death.\nGame ended after {} full rounds\nElves have {} health points left.",
 		part_2_attack_power,
 		part_2_outcome.full_rounds, part_2_outcome.remaining_health_points
 	);
-	println!("{}", part_2_outcome);
+	println!("New combat outcome: {}", aoc_utils::output::highlight(part_2_outcome));
 
 	Ok(())
 }

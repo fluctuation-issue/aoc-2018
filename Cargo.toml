@@ -30,4 +30,5 @@ members = [
 
 [workspace.dependencies]
 aoc-utils = { version = "0", path = "../aoc-helpers/lib/aoc-utils" }
+point = { version = "0", path = "../aoc-helpers/lib/point" }
 
