@@ -10,11 +10,11 @@ fn parse_grid(lines: aoc_utils::input::Lines) -> aoc_utils::Result<Grid> {
 
 fn part_1(mut grid: Grid) -> usize {
 	grid.flood();
-	println!("{}", grid);
+	eprintln!("{}", grid);
 	let min_y = (0..grid.height())
 		.find(|y| (0..grid.width()).any(|x| matches!(grid.get_case(x, *y), Case::Clay)))
 		.unwrap();
-	(&grid.get_cases()[min_y * grid.width()..])
+	grid.get_cases()[min_y * grid.width()..]
 		.iter()
 		.filter(|case| matches!(case, Case::FlowingWater | Case::RestingWater))
 		.count()
@@ -25,7 +25,7 @@ fn part_2(mut grid: Grid) -> usize {
 	let min_y = (0..grid.height())
 		.find(|y| (0..grid.width()).any(|x| matches!(grid.get_case(x, *y), Case::Clay)))
 		.unwrap();
-	(&grid.get_cases()[min_y * grid.width()..])
+	grid.get_cases()[min_y * grid.width()..]
 		.iter()
 		.filter(|case| matches!(case, Case::RestingWater))
 		.count()
@@ -35,16 +35,16 @@ fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
 	let grid = parse_grid(lines)?;
 	let number_of_water_cases = part_1(grid.clone());
-	println!();
+	eprintln!();
 	println!(
-		"number of water cases: \x1b[34m{}\x1b[0m",
-		number_of_water_cases
+		"number of water cases: {}",
+		aoc_utils::output::highlight(number_of_water_cases)
 	);
 
 	let number_of_resting_water_cases = part_2(grid);
 	println!(
-		"number of resting water cases: \x1b[34m{}\x1b[0m",
-		number_of_resting_water_cases
+		"number of resting water cases: {}",
+		aoc_utils::output::highlight(number_of_resting_water_cases)
 	);
 
 	Ok(())
