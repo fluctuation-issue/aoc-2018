@@ -253,14 +253,14 @@ fn main() -> aoc_utils::Result {
 		.collect::<aoc_utils::Result<Vec<StepRequirement>>>()?;
 	let step_executions_order = part_1(&requirements);
 	println!(
-		"step executions order: \x1b[34m{}\x1b[0m",
-		step_executions_order
+		"step executions order: {}",
+		aoc_utils::output::highlight(step_executions_order)
 	);
 
 	let step_executions_time = part_2(&requirements, 5, &get_time_to_perform_step).0;
 	println!(
-		"step executions time with workers: \x1b[34m{}\x1b[0m",
-		step_executions_time
+		"step executions time with workers: {}",
+		aoc_utils::output::highlight(step_executions_time)
 	);
 
 	Ok(())
