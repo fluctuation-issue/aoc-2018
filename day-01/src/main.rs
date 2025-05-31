@@ -26,14 +26,14 @@ fn main() -> aoc_utils::Result {
 		.collect::<aoc_utils::Result<Vec<i32>>>()?;
 	let resulting_frequency = apply_frequency_changes(&frequency_changes);
 	println!(
-		"after applying all changes, the resulting frequency is: \x1b[34m{}\x1b[0m.",
-		resulting_frequency
+		"after applying all changes, the resulting frequency is: {}.",
+		aoc_utils::output::highlight(resulting_frequency)
 	);
 
 	let first_frequency_reached_twice = get_first_frequency_reached_twice(&frequency_changes);
 	println!(
-		"the first frequency reached twice is: \x1b[34m{}\x1b[0m.",
-		first_frequency_reached_twice
+		"the first frequency reached twice is: {}.",
+		aoc_utils::output::highlight(first_frequency_reached_twice)
 	);
 
 	Ok(())
