@@ -42,7 +42,7 @@ fn find_best_power_region(grid_serial_number: i32, square_size: i32) -> (i32, i3
 }
 
 fn get_grid_sum_up_table(grid: &[i32], width: usize, height: usize) -> Vec<i32> {
-	let mut result: Vec<i32> = grid.iter().copied().collect();
+	let mut result: Vec<i32> = grid.to_vec();
 	for x in 1..width {
 		result[x] += result[x - 1];
 	}
@@ -116,14 +116,16 @@ fn main() -> aoc_utils::Result {
 		.map_err(|_| "could not parse grid serial number to integer")?;
 	let max_power_top_left = find_best_power_region(grid_serial_number, 3);
 	println!(
-		"the 3x3 square with max power level is located at \x1b[34m{},{}\x1b[0m",
-		max_power_top_left.0, max_power_top_left.1
+		"the 3x3 square with max power level is located at {}",
+		aoc_utils::output::highlight(format!("{},{}", max_power_top_left.0, max_power_top_left.1)),
 	);
 
 	let (max_x, max_y, square_size, _) = find_best_power_region_any_size(grid_serial_number);
 	println!(
-		"the {}x{} square with max power level is noted at \x1b[34m{},{},{}\x1b[0m",
-		square_size, square_size, max_x, max_y, square_size
+		"the {}x{} square with max power level is noted at {}",
+		square_size,
+		square_size,
+		aoc_utils::output::highlight(format!("{},{},{}", max_x, max_y, square_size)),
 	);
 	Ok(())
 }
