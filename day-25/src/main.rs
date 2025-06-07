@@ -72,8 +72,8 @@ fn main() -> aoc_utils::Result {
 	let points = parse_points(lines)?;
 	let constellations_count = find_constellations_count(&points);
 	println!(
-		"number of constellations: \x1b[34m{}\x1b[0m",
-		constellations_count
+		"number of constellations: {}",
+		aoc_utils::output::highlight(constellations_count)
 	);
 	Ok(())
 }
